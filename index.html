@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+/* 🐾 HUELLAS SUAVES FICDE */
+.huella {
+    position: fixed;
+    pointer-events: none;
+    font-size: 22px;
+    opacity: 0.85;
+    z-index: 9999;
+    color: var(--ficde-naranja);
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35));
+    animation: huellaFade 2.8s ease-out forwards;
+}
+
+@keyframes huellaFade {
+    0% {
+        transform: scale(1) translateY(0);
+        opacity: 0.85;
+    }
+    100% {
+        transform: scale(0.75) translateY(24px);
+        opacity: 0;
+    }
+}
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo Semiología</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Definición de semiología, examen clínico general, signos vitales y métodos básicos de exploración.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Calidad de anamnesis, interpretación de signos y mucosas, valoración del dolor y prioridades en la exploración.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Casos de emergencia, cojeras, vómitos, disnea, dolor abdominal, deshidratación, trauma y enfermedad crónica.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Rutina de examen, registro clínico, control seriado, manejo del paciente y mejora continua de la observación.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+        // ===== ACTIVIDADES: MÓDULO – SEMIOLOGÍA =====
+const modules = {
+
+  // ===================== SÍNTESIS =====================
+  sintesis: [
+    {
+      type: 'traffic',
+      badge: 'Conceptos',
+      title: 'Definición de semiología',
+      instruction: 'Marca en verde las afirmaciones correctas.',
+      items: [
+        { text: 'La semiología estudia los signos y síntomas de las enfermedades', color: 'green' },
+        { text: 'Solo se ocupa de tratamientos médicos', color: 'red' },
+        { text: 'Incluye métodos para explorar al paciente de forma ordenada', color: 'green' },
+        { text: 'No es relevante para el trabajo del asistente veterinario', color: 'red' }
+      ],
+      tutor: 'Pensá en semiología como el “lenguaje de los signos clínicos”.',
+      explanation: 'La semiología se centra en describir, clasificar e interpretar signos y síntomas observados en el paciente.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Examen clínico',
+      title: 'Etapas del examen clínico',
+      instruction: 'Selecciona componentes habituales del examen clínico general.',
+      items: [
+        { text: 'Inspección', correct: true },
+        { text: 'Palpación', correct: true },
+        { text: 'Percusión', correct: true },
+        { text: 'Auscultación', correct: true }
+      ],
+      tutor: 'Ordená siempre tu exploración siguiendo estas etapas básicas.',
+      explanation: 'El examen clínico sistemático combina la mirada, el tacto, los golpes suaves y la escucha con el estetoscopio.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Signos vs síntomas',
+      title: 'Signos y síntomas',
+      instruction: 'Marca en verde las ideas correctas.',
+      items: [
+        { text: 'Un signo es un hallazgo objetivo que el clínico puede constatar', color: 'green' },
+        { text: 'Un síntoma es la sensación subjetiva que refiere el paciente (o el tutor en veterinaria)', color: 'green' },
+        { text: 'Signos y síntomas significan exactamente lo mismo', color: 'red' },
+        { text: 'Describir bien signos y síntomas ayuda al diagnóstico', color: 'green' }
+      ],
+      tutor: 'Diferenciá lo que ves y medís, de lo que te relatan.',
+      explanation: 'La semiología distingue entre observaciones objetivas y percepciones subjetivas del cuadro clínico.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Anamnesis',
+      title: 'Historia clínica y anamnesis',
+      instruction: 'Selecciona elementos que no deberían faltar en una buena anamnesis.',
+      items: [
+        { text: 'Motivo de consulta', correct: true },
+        { text: 'Historia del problema actual (inicio, evolución, cambios)', correct: true },
+        { text: 'Antecedentes del animal (vacunas, enfermedades, cirugías)', correct: true },
+        { text: 'Datos sobre ambiente, alimentación y manejo', correct: true }
+      ],
+      tutor: 'Una anamnesis detallada ahorra errores y repeticiones en la exploración.',
+      explanation: 'La historia clínica integra datos del tutor, del contexto y de antecedentes para orientar el examen.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Signos vitales',
+      title: 'Signos vitales básicos',
+      instruction: 'Marca en verde los parámetros considerados signos vitales.',
+      items: [
+        { text: 'Frecuencia cardíaca', color: 'green' },
+        { text: 'Frecuencia respiratoria', color: 'green' },
+        { text: 'Temperatura corporal', color: 'green' },
+        { text: 'Color de mucosas', color: 'green' }
+      ],
+      tutor: 'Estos datos dan una primera impresión del estado general del paciente.',
+      explanation: 'La evaluación semiológica comienza con la toma de signos vitales y el aspecto general.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Aspecto general',
+      title: 'Evaluación del estado general',
+      instruction: 'Selecciona aspectos que forman parte de la valoración del estado general.',
+      items: [
+        { text: 'Actitud (alerta, deprimido, agresivo, etc.)', correct: true },
+        { text: 'Condición corporal (peso, masa muscular, caquexia, obesidad)', correct: true },
+        { text: 'Estado de hidratación', correct: true },
+        { text: 'Higiene y cuidado del pelaje', correct: true }
+      ],
+      tutor: 'Antes de focalizar, mirá al animal como un todo.',
+      explanation: 'La impresión global del paciente orienta sobre gravedad, sufrimiento y descuido.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Mucosas',
+      title: 'Interpretación de mucosas',
+      instruction: 'Marca en verde interpretaciones adecuadas.',
+      items: [
+        { text: 'Mucosas rosadas indican, en general, buena perfusión', color: 'green' },
+        { text: 'Mucosas pálidas sugieren anemia o mala perfusión', color: 'green' },
+        { text: 'Mucosas cianóticas (azuladas) pueden indicar hipoxemia', color: 'green' },
+        { text: 'El color de mucosas nunca aporta información clínica', color: 'red' }
+      ],
+      tutor: 'El color de las mucosas es una “ventana” a la circulación y oxigenación.',
+      explanation: 'La inspección de mucosas permite detectar alteraciones circulatorias y respiratorias.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Métodos',
+      title: 'Técnicas semiológicas básicas',
+      instruction: 'Selecciona ejemplos correctos de cada técnica.',
+      items: [
+        { text: 'Inspección: observar postura, movimientos, respiración', correct: true },
+        { text: 'Palpación: valorar temperatura local, dolor, masas', correct: true },
+        { text: 'Percusión: estimar presencia de gas o líquido por el sonido', correct: true },
+        { text: 'Auscultación: escuchar ruidos cardíacos, respiratorios e intestinales', correct: true }
+      ],
+      tutor: 'Cada técnica aporta información distinta; combinarlas aumenta la precisión.',
+      explanation: 'Inspección, palpación, percusión y auscultación se usan de forma complementaria.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Dolor',
+      title: 'Evaluación del dolor',
+      instruction: 'Marca en verde signos compatibles con dolor en animales.',
+      items: [
+        { text: 'Vocalización anormal (quejidos, gemidos)', color: 'green' },
+        { text: 'Posturas antálgicas (encorvamiento, protección de una zona)', color: 'green' },
+        { text: 'Agresividad inesperada al tocar determinadas áreas', color: 'green' },
+        { text: 'Siempre ausencia de cambios de conducta', color: 'red' }
+      ],
+      tutor: 'En animales, el dolor se infiere a partir de cambios de conducta y respuesta al manejo.',
+      explanation: 'La semiología del dolor se basa en conducta, postura y reactividad al examen físico.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Registros',
+      title: 'Registro semiológico',
+      instruction: 'Selecciona buenas prácticas al registrar hallazgos.',
+      items: [
+        { text: 'Describir con detalle localización y características de las lesiones', correct: true },
+        { text: 'Usar términos anatómicos y semiológicos claros', correct: true },
+        { text: 'Datar y firmar cada anotación', correct: true },
+        { text: 'Confiar en la memoria y no escribir nada', correct: false }
+      ],
+      tutor: 'Un registro preciso facilita el seguimiento y la comunicación con el equipo.',
+      explanation: 'La historia clínica escrita es la memoria objetiva del proceso semiológico.'
+    }
+  ],
+
+  // ===================== ANÁLISIS CRÍTICO =====================
+  analisis: [
+    {
+      type: 'text',
+      badge: 'Importancia',
+      title: 'Valor de la semiología',
+      instruction: 'Explica por qué una buena semiología es clave antes de pedir estudios complementarios.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('orient') || v.includes('hipotes') || v.includes('diagn')) &&
+          (v.includes('examen') || v.includes('signo') || v.includes('sintom')) &&
+          (v.includes('evita') || v.includes('inneces') || v.includes('guia'))
+        );
+      },
+      tutor: 'Comentá cómo un buen examen físico puede ahorrar estudios costosos o innecesarios.',
+      explanation: 'Una semiología sólida orienta el diagnóstico y racionaliza el uso de pruebas complementarias.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Errores',
+      title: 'Errores frecuentes en la anamnesis',
+      instruction: 'Selecciona conductas que deben evitarse al tomar la historia.',
+      items: [
+        { text: 'Interrumpir constantemente al tutor del animal', correct: true },
+        { text: 'Hacer preguntas vagas o confusas', correct: true },
+        { text: 'No registrar por escrito los datos obtenidos', correct: true },
+        { text: 'Formular preguntas claras y ordenadas', correct: false }
+      ],
+      tutor: 'Una anamnesis pobre lleva a interpretaciones equivocadas del cuadro clínico.',
+      explanation: 'La calidad de la entrevista determina la utilidad de la información recogida.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Orden',
+      title: 'Secuencia del examen físico',
+      instruction: 'Marca en verde las prácticas correctas sobre la secuencia del examen.',
+      items: [
+        { text: 'Seguir siempre un orden (por sistemas o por regiones) para no olvidar nada', color: 'green' },
+        { text: 'Explorar solo la zona del síntoma y omitir el resto del cuerpo', color: 'red' },
+        { text: 'Registrar hallazgos normales y anormales', color: 'green' },
+        { text: 'Cambiar de orden cada vez sin criterio', color: 'red' }
+      ],
+      tutor: 'La sistematicidad reduce omisiones y sesgos en la exploración.',
+      explanation: 'Un examen estructurado mejora la reproducibilidad y completitud del acto semiológico.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Signos vitales',
+      title: 'Interpretación de signos vitales',
+      instruction: 'Selecciona conclusiones razonables a partir de signos vitales alterados.',
+      items: [
+        { text: 'Taquicardia y mucosas pálidas pueden sugerir shock', correct: true },
+        { text: 'Taquipnea puede relacionarse con hipoxemia, dolor o estrés', correct: true },
+        { text: 'Fiebre indica aumento de la temperatura corporal por causas internas', correct: true },
+        { text: 'Signos vitales normales descartan siempre enfermedad', correct: false }
+      ],
+      tutor: 'Los signos vitales orientan, pero no reemplazan al resto del examen.',
+      explanation: 'Cambios en signos vitales se vinculan con diferentes síndromes clínicos que deben correlacionarse con otros hallazgos.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Dolor',
+      title: 'Subregistro del dolor',
+      instruction: 'Marca en verde enunciados correctos sobre la valoración del dolor en animales.',
+      items: [
+        { text: 'El dolor puede estar subestimado si solo se consideran vocalizaciones', color: 'green' },
+        { text: 'Cambios sutiles de conducta pueden ser la única pista', color: 'green' },
+        { text: 'Si el animal no se queja, significa que no tiene dolor', color: 'red' },
+        { text: 'La respuesta a la palpación puede ayudar a localizar el origen del dolor', color: 'green' }
+      ],
+      tutor: 'Desarrollá una mirada atenta a conductas y posturas anómalas.',
+      explanation: 'La semiología del dolor requiere interpretar patrones de respuesta más que depender solo del “llanto”.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Mucosas',
+      title: 'Análisis de mucosas y perfusión',
+      instruction: 'Selecciona interpretaciones apropiadas.',
+      items: [
+        { text: 'Mucosas muy rojas pueden asociarse a vasodilatación o hipertermia', correct: true },
+        { text: 'Mucosas ictéricas (amarillas) sugieren problemas hepáticos o hemolíticos', correct: true },
+        { text: 'Mucosas secas pueden indicar deshidratación', correct: true },
+        { text: 'El tiempo de relleno capilar prolongado señala mala perfusión', correct: true }
+      ],
+      tutor: 'Usá el color y la humedad de las mucosas para inferir situación sistémica.',
+      explanation: 'Las variaciones en color y relleno capilar reflejan trastornos hemodinámicos y metabólicos.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Comunicación',
+      title: 'Comunicación con el tutor',
+      instruction: 'Marca en verde prácticas adecuadas al comunicar hallazgos.',
+      items: [
+        { text: 'Explicar con palabras simples el significado de los signos observados', color: 'green' },
+        { text: 'Evitar términos técnicos sin aclaración', color: 'green' },
+        { text: 'Descalificar las observaciones del tutor del animal', color: 'red' },
+        { text: 'Escuchar atentamente las percepciones y dudas del tutor', color: 'green' }
+      ],
+      tutor: 'La semiología también implica comunicación clara de lo que se observa.',
+      explanation: 'El vínculo con el tutor es una fuente importante de información y colaboración.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Prioridades',
+      title: 'Selección de prioridades en la exploración',
+      instruction: 'Selecciona criterios para decidir qué explorar primero.',
+      items: [
+        { text: 'Signos de compromiso vital (respiración, circulación, conciencia)', correct: true },
+        { text: 'Dolor intenso o hemorragias visibles', correct: true },
+        { text: 'Lesiones que amenazan órganos o funciones críticas', correct: true },
+        { text: 'Aspectos puramente estéticos sin urgencia', correct: false }
+      ],
+      tutor: 'Primero asegurá las funciones vitales, luego el resto.',
+      explanation: 'La semiología organiza la exploración según la gravedad y la urgencia de los hallazgos.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Objetividad',
+      title: 'Objetividad en la descripción',
+      instruction: 'Marca en verde enunciados acordes a una descripción objetiva.',
+      items: [
+        { text: 'Describir tamaño, color, forma y localización de una lesión', color: 'green' },
+        { text: 'Usar juicios de valor como “horrible” o “feo” en la historia', color: 'red' },
+        { text: 'Diferenciar lo observado de las interpretaciones o hipótesis', color: 'green' },
+        { text: 'Confundir descripción con diagnóstico definitivo', color: 'red' }
+      ],
+      tutor: 'Primero describí lo que ves, luego planteá posibles explicaciones.',
+      explanation: 'La objetividad en semiología facilita el análisis posterior por todo el equipo.'
+    },
+    {
+      type: 'text',
+      badge: 'Rol del asistente',
+      title: 'Papel del asistente en semiología',
+      instruction: 'Describe brevemente cómo puede colaborar el asistente veterinario en la recolección de datos semiológicos.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('obser') || v.includes('registr') || v.includes('anot')) &&
+          (v.includes('signo') || v.includes('param') || v.includes('vital')) &&
+          (v.includes('colabor') || v.includes('equipo') || v.includes('veterin'))
+        );
+      },
+      tutor: 'Pensá en observación continua, registro y comunicación con el veterinario.',
+      explanation: 'El asistente puede vigilar signos, registrar cambios y aportar información valiosa al diagnóstico.'
+    }
+  ],
+
+  // ===================== ESCENARIOS =====================
+  escenarios: [
+    {
+      type: 'text',
+      badge: 'Emergencia',
+      title: 'Paciente en mal estado general',
+      instruction: 'Llega un perro muy decaído, con mucosas pálidas y respiración rápida. Describe qué pasos semiológicos priorizarías en los primeros minutos.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('signo') || v.includes('vital') || v.includes('frecuencia')) &&
+          (v.includes('mucosa') || v.includes('color')) &&
+          (v.includes('prior') || v.includes('primero') || v.includes('evalu'))
+        );
+      },
+      tutor: 'Mencioná signos vitales, mucosas, tiempo de relleno capilar y estado de conciencia.',
+      explanation: 'Situaciones críticas requieren centrar la exploración en signos vitales y perfusión.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Cojea',
+      title: 'Cojera aguda',
+      instruction: 'Un gato presenta cojera en una pata posterior. Marca en verde las acciones semiológicas adecuadas.',
+      items: [
+        { text: 'Observar la marcha y la postura antes de tocar', color: 'green' },
+        { text: 'Palpar suavemente la extremidad, empezando lejos de la zona más dolorosa', color: 'green' },
+        { text: 'Forzar movimientos bruscos para “ver qué pasa”', color: 'red' },
+        { text: 'Comparar con la extremidad sana', color: 'green' }
+      ],
+      tutor: 'Siempre mirá primero, luego palpá de forma progresiva.',
+      explanation: 'La exploración de una extremidad dolorosa debe ser cuidadosa y comparativa.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Digestivo',
+      title: 'Vómitos y diarrea',
+      instruction: 'Un perro presenta vómitos y diarrea desde hace 24 horas. Selecciona datos importantes que deberías recoger.',
+      items: [
+        { text: 'Inicio y frecuencia de vómitos y diarrea', correct: true },
+        { text: 'Aspecto de las heces y del vómito', correct: true },
+        { text: 'Cambios en apetito y consumo de agua', correct: true },
+        { text: 'Exposición a tóxicos, alimentos nuevos o basura', correct: true }
+      ],
+      tutor: 'La historia del contenido y la evolución orienta mucho el diagnóstico diferencial.',
+      explanation: 'Los problemas digestivos requieren detallar ritmo, características y factores desencadenantes.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Respiratorio',
+      title: 'Dificultad respiratoria',
+      instruction: 'Un perro llega con respiración esforzada. Marca en verde las acciones más correctas.',
+      items: [
+        { text: 'Observar si respira con boca abierta o con ruido', color: 'green' },
+        { text: 'Contar la frecuencia respiratoria en reposo relativo', color: 'green' },
+        { text: 'Acostarlo de lado a la fuerza para examinarlo mejor', color: 'red' },
+        { text: 'Valorar color de las mucosas y postura (ortopnea, cuello extendido)', color: 'green' }
+      ],
+      tutor: 'En disnea, evitá posiciones que empeoren el cuadro.',
+      explanation: 'La semiología respiratoria se apoya en la observación del patrón y signos de hipoxemia.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Piel',
+      title: 'Lesiones cutáneas',
+      instruction: 'Selecciona datos que deberías registrar al describir una lesión en la piel.',
+      items: [
+        { text: 'Localización anatómica exacta', correct: true },
+        { text: 'Tamaño, forma y número de lesiones', correct: true },
+        { text: 'Color, bordes y contenido (seco, húmedo, purulento)', correct: true },
+        { text: 'Prurito (picor) o dolor asociado', correct: true }
+      ],
+      tutor: 'Una buena descripción cutánea es la mitad del camino al diagnóstico dermatológico.',
+      explanation: 'Las lesiones cutáneas se clasifican por morfología, distribución y síntomas asociados.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Neurológico',
+      title: 'Alteración neurológica',
+      instruction: 'Un perro presenta inclinación de la cabeza y marcha inestable. Marca en verde las acciones semiológicas adecuadas.',
+      items: [
+        { text: 'Evaluar reflejos posturales y de equilibrio', color: 'green' },
+        { text: 'Observar movimientos oculares (nistagmo)', color: 'green' },
+        { text: 'Ignorar estos signos porque “ya se le pasará”', color: 'red' },
+        { text: 'Registrar si los signos son constantes o intermitentes', color: 'green' }
+      ],
+      tutor: 'Los signos neurológicos requieren un examen ordenado por pares craneales y reflejos.',
+      explanation: 'La semiología neurológica se basa en la observación de postura, marcha y reflejos.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Dolor abdominal',
+      title: 'Abdomen agudo',
+      instruction: 'Un perro muestra abdomen tenso y doloroso a la palpación. Selecciona señales que aumentan la sospecha de urgencia.',
+      items: [
+        { text: 'Vómitos repetidos', correct: true },
+        { text: 'Distensión abdominal marcada', correct: true },
+        { text: 'Mucosas pálidas o tiempo de relleno capilar prolongado', correct: true },
+        { text: 'Negarse a moverse o adoptar posturas de “rezador”', correct: true }
+      ],
+      tutor: 'Dolor abdominal + signos sistémicos pueden indicar cuadro grave.',
+      explanation: 'El abdomen agudo combina dolor con alteraciones circulatorias y de conducta.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Hidratación',
+      title: 'Deshidratación moderada',
+      instruction: 'Un cachorro con diarrea presenta pliegue cutáneo que vuelve lentamente y mucosas secas. Marca en verde las interpretaciones correctas.',
+      items: [
+        { text: 'Hay signos clínicos compatibles con deshidratación', color: 'green' },
+        { text: 'Es innecesario registrar peso ni signos vitales', color: 'red' },
+        { text: 'Debe valorarse la reposición de líquidos según el grado de pérdida', color: 'green' },
+        { text: 'La observación del tutor sobre la ingesta de agua también es relevante', color: 'green' }
+      ],
+      tutor: 'Combiná signos físicos con la historia para estimar el grado de deshidratación.',
+      explanation: 'La semiología del estado hídrico se basa en piel, mucosas, signos vitales y anamnesis.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Trauma',
+      title: 'Trauma reciente',
+      instruction: 'Tras un atropello, ¿qué aspectos semiológicos deberías valorar de inmediato?',
+      items: [
+        { text: 'Respiración y ruidos respiratorios', correct: true },
+        { text: 'Color de mucosas y pulso', correct: true },
+        { text: 'Dolor y deformidades en extremidades', correct: true },
+        { text: 'Presencia de hemorragias externas visibles', correct: true }
+      ],
+      tutor: 'Primero asegurá vida (ABC) y luego explorá lesiones específicas.',
+      explanation: 'En trauma, la exploración se prioriza según riesgo vital y lesiones evidentes.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Crónico',
+      title: 'Enfermedad crónica',
+      instruction: 'Un animal geronte presenta pérdida de peso progresiva y letargia. Marca en verde acciones semiológicas correctas.',
+      items: [
+        { text: 'Comparar el peso actual con registros previos', color: 'green' },
+        { text: 'Evaluar condición corporal y masa muscular', color: 'green' },
+        { text: 'Limitarse a observar sin registrar datos objetivos', color: 'red' },
+        { text: 'Indagar sobre cambios de apetito, bebida y eliminación', color: 'green' }
+      ],
+      tutor: 'Los cuadros crónicos se entienden mejor con datos comparativos en el tiempo.',
+      explanation: 'Enfermedades crónicas requieren valoración evolutiva de peso, conducta y hábitos.'
+    }
+  ],
+
+  // ===================== PRÁCTICA =====================
+  practica: [
+    {
+      type: 'checklist',
+      badge: 'Rutina',
+      title: 'Rutina de examen general',
+      instruction: 'Selecciona un orden razonable para un examen general completo.',
+      items: [
+        { text: 'Evaluar estado general y signos vitales', correct: true },
+        { text: 'Realizar anamnesis detallada', correct: true },
+        { text: 'Explorar por sistemas (piel, respiratorio, cardiovascular, digestivo, etc.)', correct: true },
+        { text: 'Registrar todo en la historia clínica', correct: true }
+      ],
+      tutor: 'Convertí esta secuencia en tu checklist habitual de trabajo.',
+      explanation: 'Una rutina fija permite no omitir pasos importantes en semiología.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Registro',
+      title: 'Buenas prácticas de registro',
+      instruction: 'Marca en verde las acciones adecuadas al escribir la historia clínica.',
+      items: [
+        { text: 'Usar fecha y hora en cada entrada', color: 'green' },
+        { text: 'Escribir con letra legible o en formato digital claro', color: 'green' },
+        { text: 'Abreviar en exceso sin aclarar significados', color: 'red' },
+        { text: 'Distinguir lo observado de lo referido por el tutor', color: 'green' }
+      ],
+      tutor: 'Recordá que otros profesionales deben poder leer y entender tus registros.',
+      explanation: 'La calidad de la documentación afecta la seguridad y continuidad del cuidado.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Signos vitales',
+      title: 'Planilla de signos vitales',
+      instruction: 'Selecciona datos que incluirías en una planilla de control seriado.',
+      items: [
+        { text: 'Frecuencia cardíaca y respiratoria', correct: true },
+        { text: 'Temperatura y color de mucosas', correct: true },
+        { text: 'Tiempo de relleno capilar', correct: true },
+        { text: 'Nivel de dolor estimado con una escala', correct: true }
+      ],
+      tutor: 'El seguimiento seriado es clave en pacientes hospitalizados.',
+      explanation: 'Las planillas permiten ver tendencias en los signos a lo largo del tiempo.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Comunicación',
+      title: 'Comunicar hallazgos al veterinario',
+      instruction: 'Marca en verde formas adecuadas de comunicar lo que observaste.',
+      items: [
+        { text: 'Describir signos con términos claros y ordenados por sistemas', color: 'green' },
+        { text: 'Usar expresiones vagas como “me parece raro” sin detallar', color: 'red' },
+        { text: 'Mencionar horarios en que se observaron cambios importantes', color: 'green' },
+        { text: 'Ocultar hallazgos por miedo a haberse equivocado', color: 'red' }
+      ],
+      tutor: 'Tu rol es aportar información, no tener siempre la explicación completa.',
+      explanation: 'Una comunicación precisa mejora la toma de decisiones del equipo.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Observación',
+      title: 'Entrenando la mirada clínica',
+      instruction: 'Selecciona hábitos que mejoran tu capacidad de observación.',
+      items: [
+        { text: 'Observar al animal antes de manipularlo', correct: true },
+        { text: 'Comparar siempre con el lado o miembro sano', correct: true },
+        { text: 'Anotar pequeños cambios aunque parezcan mínimos', correct: true },
+        { text: 'Suponer que ya lo viste todo con una mirada rápida', correct: false }
+      ],
+      tutor: 'La semiología se perfecciona con práctica y atención a los detalles.',
+      explanation: 'La observación cuidadosa es la base de la detección temprana de cambios clínicos.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Manejo',
+      title: 'Manejo durante el examen',
+      instruction: 'Marca en verde conductas adecuadas al manipular al paciente.',
+      items: [
+        { text: 'Sujetar al animal con firmeza pero sin brusquedad', color: 'green' },
+        { text: 'Ignorar signos de miedo o agresividad', color: 'red' },
+        { text: 'Pedir ayuda para contener animales grandes o nerviosos', color: 'green' },
+        { text: 'Realizar maniobras dolorosas sin avisar al veterinario', color: 'red' }
+      ],
+      tutor: 'La seguridad del animal y del equipo es parte del examen semiológico.',
+      explanation: 'Un buen manejo reduce estrés, riesgo de accidentes y sesgos en la exploración.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Check final',
+      title: 'Checklist antes de finalizar el examen',
+      instruction: 'Selecciona puntos que conviene revisar antes de dar por terminado el examen.',
+      items: [
+        { text: '¿Se evaluaron todos los sistemas principales?', correct: true },
+        { text: '¿Se midieron y anotaron los signos vitales?', correct: true },
+        { text: '¿Se preguntaron antecedentes relevantes que faltaban?', correct: true },
+        { text: '¿Se aclararon dudas del tutor del animal?', correct: true }
+      ],
+      tutor: 'Un minuto de revisión final evita omisiones importantes.',
+      explanation: 'El cierre del examen incluye verificar que nada importante quede sin evaluar ni registrar.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Seguimiento',
+      title: 'Control en internación',
+      instruction: 'Marca en verde prácticas adecuadas para el seguimiento de un paciente internado.',
+      items: [
+        { text: 'Registrar cambios en apetito, bebida y eliminación', color: 'green' },
+        { text: 'Anotar episodios de vómito, diarrea, convulsiones o dolor', color: 'green' },
+        { text: 'Confiar en la memoria sin escribir los eventos', color: 'red' },
+        { text: 'Comunicar rápidamente cambios bruscos al veterinario', color: 'green' }
+      ],
+      tutor: 'El asistente es los “ojos” del equipo durante muchas horas al día.',
+      explanation: 'El seguimiento semiológico continuo es clave para detectar empeoramientos o mejorías.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Aprendizaje',
+      title: 'Mejorar con la experiencia',
+      instruction: 'Selecciona estrategias para seguir desarrollando habilidades en semiología.',
+      items: [
+        { text: 'Revisar casos con el veterinario y comparar impresiones', correct: true },
+        { text: 'Estudiar ejemplos de historias clínicas bien hechas', correct: true },
+        { text: 'Practicar la descripción detallada de hallazgos en cada paciente', correct: true },
+        { text: 'Desentenderse de la semiología y centrarse solo en tareas mecánicas', correct: false }
+      ],
+      tutor: 'Cada paciente es una oportunidad de entrenar tu mirada clínica.',
+      explanation: 'La competencia semiológica se construye con estudio, práctica y reflexión sobre casos.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Cierre',
+      title: 'Sentido del módulo',
+      instruction: 'Marca en verde ideas que resumen el objetivo de aprender semiología.',
+      items: [
+        { text: 'Proporcionar un lenguaje común para describir hallazgos', color: 'green' },
+        { text: 'Mejorar la detección temprana de problemas', color: 'green' },
+        { text: 'Aislar la semiología de la práctica clínica real', color: 'red' },
+        { text: 'Favorecer el trabajo en equipo y la comunicación', color: 'green' }
+      ],
+      tutor: 'Usá lo aprendido en cada encuentro con un paciente.',
+      explanation: 'El módulo busca que los asistentes describan con precisión lo que ven y lo integren al trabajo clínico diario.'
+    }
+  ]
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+<script>
+/* 🐾 HUELLAS SOLO EN PANTALLA INICIAL */
+let lastHuella = 0;
+
+document.addEventListener("mousemove", (e) => {
+    // SOLO cuando está visible la pantalla de selección
+    const inicio = document.getElementById("selectionScreen");
+    if (!inicio || inicio.style.display === "none") return;
+
+    const now = Date.now();
+    if (now - lastHuella < 140) return; // velocidad suave
+    lastHuella = now;
+
+    const huella = document.createElement("span");
+    huella.className = "huella";
+    huella.textContent = "🐾";
+
+    huella.style.left = (e.clientX + 4) + "px";
+    huella.style.top = (e.clientY + 4) + "px";
+
+    document.body.appendChild(huella);
+
+    setTimeout(() => {
+        huella.remove();
+    }, 2800);
+});
+</script>
+</body>
+</html>
