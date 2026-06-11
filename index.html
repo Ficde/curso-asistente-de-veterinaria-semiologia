@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Espacio de Repaso - FICDE</title>
+    <title>Espacio de Repaso - MOD Semiología</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -100,6 +100,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 20px;
+            justify-content: center;
         }
 
         .block-card {
@@ -110,6 +111,8 @@
             transition: all 0.3s ease;
             position: relative;
             border: 2px solid transparent;
+            max-width: 400px;
+            margin: 0 auto;
         }
 
         .block-card:hover {
@@ -128,7 +131,14 @@
 
         .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
 
-        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+        .block-desc { 
+            color: var(--texto-secundario); 
+            font-size: 0.9rem; 
+            line-height: 1.5; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
 
         .activity-screen {
             display: none;
@@ -158,6 +168,9 @@
             margin-top: 20px;
             position: relative;
             text-align: left;
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
         }
 
         .tutor-bubble::after {
@@ -191,7 +204,14 @@
 
         .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
 
-        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+        .act-instruction { 
+            font-size: 1.1rem; 
+            color: var(--texto-secundario); 
+            margin-bottom: 30px; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
 
         .student-input {
             width: 100%;
@@ -332,33 +352,11 @@
             .fede-avatar-large { width: 80px; height: 80px; }
             .tutor-bubble::after { display: none; }
         }
-/* 🐾 HUELLAS SUAVES FICDE */
-.huella {
-    position: fixed;
-    pointer-events: none;
-    font-size: 22px;
-    opacity: 0.85;
-    z-index: 9999;
-    color: var(--ficde-naranja);
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35));
-    animation: huellaFade 2.8s ease-out forwards;
-}
-
-@keyframes huellaFade {
-    0% {
-        transform: scale(1) translateY(0);
-        opacity: 0.85;
-    }
-    100% {
-        transform: scale(0.75) translateY(24px);
-        opacity: 0;
-    }
-}
     </style>
 </head>
 
 <body>
-    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <!-- AUDIOS MP3 -->
     <audio id="bgMusic" loop preload="auto">
         <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
     </audio>
@@ -385,7 +383,7 @@
                 <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
                 <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
             </div>
-            <div class="module-tag">Módulo Semiología</div>
+            <div class="module-tag">Módulo: Semiología Veterinaria</div>
         </header>
 
         <div id="selectionScreen">
@@ -401,25 +399,25 @@
                 <div class="block-card" onclick="startModule('sintesis')">
                     <div class="block-icon">🧠</div>
                     <div class="block-title">Síntesis</div>
-                    <div class="block-desc">Definición de semiología, examen clínico general, signos vitales y métodos básicos de exploración.</div>
+                    <div class="block-desc">Conceptos de semiología, tipos de diagnóstico, métodos de exploración física, componentes de la historia clínica y clasificación de la anamnesis.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('analisis')">
                     <div class="block-icon">🔍</div>
                     <div class="block-title">Análisis Crítico</div>
-                    <div class="block-desc">Calidad de anamnesis, interpretación de signos y mucosas, valoración del dolor y prioridades en la exploración.</div>
+                    <div class="block-desc">Errores en percusión, interpretación radiográfica, riesgos en sujeción, limitaciones diagnósticas, variaciones de laboratorio y subjetividad sensorial.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('escenarios')">
                     <div class="block-icon">🎬</div>
                     <div class="block-title">Escenarios</div>
-                    <div class="block-desc">Casos de emergencia, cojeras, vómitos, disnea, dolor abdominal, deshidratación, trauma y enfermedad crónica.</div>
+                    <div class="block-desc">Manejo de felinos agresivos, sujeción en equinos, diagnóstico ecográfico abdominal, protocolos de sujeción en bovinos y conducta ovina.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('practica')">
                     <div class="block-icon">⚡</div>
                     <div class="block-title">Práctica</div>
-                    <div class="block-desc">Rutina de examen, registro clínico, control seriado, manejo del paciente y mejora continua de la observación.</div>
+                    <div class="block-desc">Técnica de derribo bovino, palpación clínica, proyecciones radiográficas, preparación para ecografía y procedimientos en equinos.</div>
                 </div>
             </div>
         </div>
@@ -470,7 +468,7 @@
 
         function unlockAudio() {
             if (audioUnlocked) return;
-            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+            Object.values(audioFiles).forEach(a => {
                 a.volume = 0;
                 const p = a.play();
                 if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
@@ -516,596 +514,556 @@
 
         // ===== NORMALIZACIÓN DE TEXTO =====
         function normalizar(txt) {
-            return txt
-                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-                .toLowerCase();
+            return txt.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
         }
 
-        // ===== ACTIVIDADES: MÓDULO – SEMIOLOGÍA =====
-const modules = {
-
-  // ===================== SÍNTESIS =====================
-  sintesis: [
-    {
-      type: 'traffic',
-      badge: 'Conceptos',
-      title: 'Definición de semiología',
-      instruction: 'Marca en verde las afirmaciones correctas.',
-      items: [
-        { text: 'La semiología estudia los signos y síntomas de las enfermedades', color: 'green' },
-        { text: 'Solo se ocupa de tratamientos médicos', color: 'red' },
-        { text: 'Incluye métodos para explorar al paciente de forma ordenada', color: 'green' },
-        { text: 'No es relevante para el trabajo del asistente veterinario', color: 'red' }
-      ],
-      tutor: 'Pensá en semiología como el “lenguaje de los signos clínicos”.',
-      explanation: 'La semiología se centra en describir, clasificar e interpretar signos y síntomas observados en el paciente.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Examen clínico',
-      title: 'Etapas del examen clínico',
-      instruction: 'Selecciona componentes habituales del examen clínico general.',
-      items: [
-        { text: 'Inspección', correct: true },
-        { text: 'Palpación', correct: true },
-        { text: 'Percusión', correct: true },
-        { text: 'Auscultación', correct: true }
-      ],
-      tutor: 'Ordená siempre tu exploración siguiendo estas etapas básicas.',
-      explanation: 'El examen clínico sistemático combina la mirada, el tacto, los golpes suaves y la escucha con el estetoscopio.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Signos vs síntomas',
-      title: 'Signos y síntomas',
-      instruction: 'Marca en verde las ideas correctas.',
-      items: [
-        { text: 'Un signo es un hallazgo objetivo que el clínico puede constatar', color: 'green' },
-        { text: 'Un síntoma es la sensación subjetiva que refiere el paciente (o el tutor en veterinaria)', color: 'green' },
-        { text: 'Signos y síntomas significan exactamente lo mismo', color: 'red' },
-        { text: 'Describir bien signos y síntomas ayuda al diagnóstico', color: 'green' }
-      ],
-      tutor: 'Diferenciá lo que ves y medís, de lo que te relatan.',
-      explanation: 'La semiología distingue entre observaciones objetivas y percepciones subjetivas del cuadro clínico.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Anamnesis',
-      title: 'Historia clínica y anamnesis',
-      instruction: 'Selecciona elementos que no deberían faltar en una buena anamnesis.',
-      items: [
-        { text: 'Motivo de consulta', correct: true },
-        { text: 'Historia del problema actual (inicio, evolución, cambios)', correct: true },
-        { text: 'Antecedentes del animal (vacunas, enfermedades, cirugías)', correct: true },
-        { text: 'Datos sobre ambiente, alimentación y manejo', correct: true }
-      ],
-      tutor: 'Una anamnesis detallada ahorra errores y repeticiones en la exploración.',
-      explanation: 'La historia clínica integra datos del tutor, del contexto y de antecedentes para orientar el examen.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Signos vitales',
-      title: 'Signos vitales básicos',
-      instruction: 'Marca en verde los parámetros considerados signos vitales.',
-      items: [
-        { text: 'Frecuencia cardíaca', color: 'green' },
-        { text: 'Frecuencia respiratoria', color: 'green' },
-        { text: 'Temperatura corporal', color: 'green' },
-        { text: 'Color de mucosas', color: 'green' }
-      ],
-      tutor: 'Estos datos dan una primera impresión del estado general del paciente.',
-      explanation: 'La evaluación semiológica comienza con la toma de signos vitales y el aspecto general.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Aspecto general',
-      title: 'Evaluación del estado general',
-      instruction: 'Selecciona aspectos que forman parte de la valoración del estado general.',
-      items: [
-        { text: 'Actitud (alerta, deprimido, agresivo, etc.)', correct: true },
-        { text: 'Condición corporal (peso, masa muscular, caquexia, obesidad)', correct: true },
-        { text: 'Estado de hidratación', correct: true },
-        { text: 'Higiene y cuidado del pelaje', correct: true }
-      ],
-      tutor: 'Antes de focalizar, mirá al animal como un todo.',
-      explanation: 'La impresión global del paciente orienta sobre gravedad, sufrimiento y descuido.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Mucosas',
-      title: 'Interpretación de mucosas',
-      instruction: 'Marca en verde interpretaciones adecuadas.',
-      items: [
-        { text: 'Mucosas rosadas indican, en general, buena perfusión', color: 'green' },
-        { text: 'Mucosas pálidas sugieren anemia o mala perfusión', color: 'green' },
-        { text: 'Mucosas cianóticas (azuladas) pueden indicar hipoxemia', color: 'green' },
-        { text: 'El color de mucosas nunca aporta información clínica', color: 'red' }
-      ],
-      tutor: 'El color de las mucosas es una “ventana” a la circulación y oxigenación.',
-      explanation: 'La inspección de mucosas permite detectar alteraciones circulatorias y respiratorias.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Métodos',
-      title: 'Técnicas semiológicas básicas',
-      instruction: 'Selecciona ejemplos correctos de cada técnica.',
-      items: [
-        { text: 'Inspección: observar postura, movimientos, respiración', correct: true },
-        { text: 'Palpación: valorar temperatura local, dolor, masas', correct: true },
-        { text: 'Percusión: estimar presencia de gas o líquido por el sonido', correct: true },
-        { text: 'Auscultación: escuchar ruidos cardíacos, respiratorios e intestinales', correct: true }
-      ],
-      tutor: 'Cada técnica aporta información distinta; combinarlas aumenta la precisión.',
-      explanation: 'Inspección, palpación, percusión y auscultación se usan de forma complementaria.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Dolor',
-      title: 'Evaluación del dolor',
-      instruction: 'Marca en verde signos compatibles con dolor en animales.',
-      items: [
-        { text: 'Vocalización anormal (quejidos, gemidos)', color: 'green' },
-        { text: 'Posturas antálgicas (encorvamiento, protección de una zona)', color: 'green' },
-        { text: 'Agresividad inesperada al tocar determinadas áreas', color: 'green' },
-        { text: 'Siempre ausencia de cambios de conducta', color: 'red' }
-      ],
-      tutor: 'En animales, el dolor se infiere a partir de cambios de conducta y respuesta al manejo.',
-      explanation: 'La semiología del dolor se basa en conducta, postura y reactividad al examen físico.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Registros',
-      title: 'Registro semiológico',
-      instruction: 'Selecciona buenas prácticas al registrar hallazgos.',
-      items: [
-        { text: 'Describir con detalle localización y características de las lesiones', correct: true },
-        { text: 'Usar términos anatómicos y semiológicos claros', correct: true },
-        { text: 'Datar y firmar cada anotación', correct: true },
-        { text: 'Confiar en la memoria y no escribir nada', correct: false }
-      ],
-      tutor: 'Un registro preciso facilita el seguimiento y la comunicación con el equipo.',
-      explanation: 'La historia clínica escrita es la memoria objetiva del proceso semiológico.'
-    }
-  ],
-
-  // ===================== ANÁLISIS CRÍTICO =====================
-  analisis: [
-    {
-      type: 'text',
-      badge: 'Importancia',
-      title: 'Valor de la semiología',
-      instruction: 'Explica por qué una buena semiología es clave antes de pedir estudios complementarios.',
-      validation: (raw) => {
-        const v = normalizar(raw);
-        return (
-          (v.includes('orient') || v.includes('hipotes') || v.includes('diagn')) &&
-          (v.includes('examen') || v.includes('signo') || v.includes('sintom')) &&
-          (v.includes('evita') || v.includes('inneces') || v.includes('guia'))
-        );
-      },
-      tutor: 'Comentá cómo un buen examen físico puede ahorrar estudios costosos o innecesarios.',
-      explanation: 'Una semiología sólida orienta el diagnóstico y racionaliza el uso de pruebas complementarias.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Errores',
-      title: 'Errores frecuentes en la anamnesis',
-      instruction: 'Selecciona conductas que deben evitarse al tomar la historia.',
-      items: [
-        { text: 'Interrumpir constantemente al tutor del animal', correct: true },
-        { text: 'Hacer preguntas vagas o confusas', correct: true },
-        { text: 'No registrar por escrito los datos obtenidos', correct: true },
-        { text: 'Formular preguntas claras y ordenadas', correct: false }
-      ],
-      tutor: 'Una anamnesis pobre lleva a interpretaciones equivocadas del cuadro clínico.',
-      explanation: 'La calidad de la entrevista determina la utilidad de la información recogida.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Orden',
-      title: 'Secuencia del examen físico',
-      instruction: 'Marca en verde las prácticas correctas sobre la secuencia del examen.',
-      items: [
-        { text: 'Seguir siempre un orden (por sistemas o por regiones) para no olvidar nada', color: 'green' },
-        { text: 'Explorar solo la zona del síntoma y omitir el resto del cuerpo', color: 'red' },
-        { text: 'Registrar hallazgos normales y anormales', color: 'green' },
-        { text: 'Cambiar de orden cada vez sin criterio', color: 'red' }
-      ],
-      tutor: 'La sistematicidad reduce omisiones y sesgos en la exploración.',
-      explanation: 'Un examen estructurado mejora la reproducibilidad y completitud del acto semiológico.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Signos vitales',
-      title: 'Interpretación de signos vitales',
-      instruction: 'Selecciona conclusiones razonables a partir de signos vitales alterados.',
-      items: [
-        { text: 'Taquicardia y mucosas pálidas pueden sugerir shock', correct: true },
-        { text: 'Taquipnea puede relacionarse con hipoxemia, dolor o estrés', correct: true },
-        { text: 'Fiebre indica aumento de la temperatura corporal por causas internas', correct: true },
-        { text: 'Signos vitales normales descartan siempre enfermedad', correct: false }
-      ],
-      tutor: 'Los signos vitales orientan, pero no reemplazan al resto del examen.',
-      explanation: 'Cambios en signos vitales se vinculan con diferentes síndromes clínicos que deben correlacionarse con otros hallazgos.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Dolor',
-      title: 'Subregistro del dolor',
-      instruction: 'Marca en verde enunciados correctos sobre la valoración del dolor en animales.',
-      items: [
-        { text: 'El dolor puede estar subestimado si solo se consideran vocalizaciones', color: 'green' },
-        { text: 'Cambios sutiles de conducta pueden ser la única pista', color: 'green' },
-        { text: 'Si el animal no se queja, significa que no tiene dolor', color: 'red' },
-        { text: 'La respuesta a la palpación puede ayudar a localizar el origen del dolor', color: 'green' }
-      ],
-      tutor: 'Desarrollá una mirada atenta a conductas y posturas anómalas.',
-      explanation: 'La semiología del dolor requiere interpretar patrones de respuesta más que depender solo del “llanto”.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Mucosas',
-      title: 'Análisis de mucosas y perfusión',
-      instruction: 'Selecciona interpretaciones apropiadas.',
-      items: [
-        { text: 'Mucosas muy rojas pueden asociarse a vasodilatación o hipertermia', correct: true },
-        { text: 'Mucosas ictéricas (amarillas) sugieren problemas hepáticos o hemolíticos', correct: true },
-        { text: 'Mucosas secas pueden indicar deshidratación', correct: true },
-        { text: 'El tiempo de relleno capilar prolongado señala mala perfusión', correct: true }
-      ],
-      tutor: 'Usá el color y la humedad de las mucosas para inferir situación sistémica.',
-      explanation: 'Las variaciones en color y relleno capilar reflejan trastornos hemodinámicos y metabólicos.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Comunicación',
-      title: 'Comunicación con el tutor',
-      instruction: 'Marca en verde prácticas adecuadas al comunicar hallazgos.',
-      items: [
-        { text: 'Explicar con palabras simples el significado de los signos observados', color: 'green' },
-        { text: 'Evitar términos técnicos sin aclaración', color: 'green' },
-        { text: 'Descalificar las observaciones del tutor del animal', color: 'red' },
-        { text: 'Escuchar atentamente las percepciones y dudas del tutor', color: 'green' }
-      ],
-      tutor: 'La semiología también implica comunicación clara de lo que se observa.',
-      explanation: 'El vínculo con el tutor es una fuente importante de información y colaboración.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Prioridades',
-      title: 'Selección de prioridades en la exploración',
-      instruction: 'Selecciona criterios para decidir qué explorar primero.',
-      items: [
-        { text: 'Signos de compromiso vital (respiración, circulación, conciencia)', correct: true },
-        { text: 'Dolor intenso o hemorragias visibles', correct: true },
-        { text: 'Lesiones que amenazan órganos o funciones críticas', correct: true },
-        { text: 'Aspectos puramente estéticos sin urgencia', correct: false }
-      ],
-      tutor: 'Primero asegurá las funciones vitales, luego el resto.',
-      explanation: 'La semiología organiza la exploración según la gravedad y la urgencia de los hallazgos.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Objetividad',
-      title: 'Objetividad en la descripción',
-      instruction: 'Marca en verde enunciados acordes a una descripción objetiva.',
-      items: [
-        { text: 'Describir tamaño, color, forma y localización de una lesión', color: 'green' },
-        { text: 'Usar juicios de valor como “horrible” o “feo” en la historia', color: 'red' },
-        { text: 'Diferenciar lo observado de las interpretaciones o hipótesis', color: 'green' },
-        { text: 'Confundir descripción con diagnóstico definitivo', color: 'red' }
-      ],
-      tutor: 'Primero describí lo que ves, luego planteá posibles explicaciones.',
-      explanation: 'La objetividad en semiología facilita el análisis posterior por todo el equipo.'
-    },
-    {
-      type: 'text',
-      badge: 'Rol del asistente',
-      title: 'Papel del asistente en semiología',
-      instruction: 'Describe brevemente cómo puede colaborar el asistente veterinario en la recolección de datos semiológicos.',
-      validation: (raw) => {
-        const v = normalizar(raw);
-        return (
-          (v.includes('obser') || v.includes('registr') || v.includes('anot')) &&
-          (v.includes('signo') || v.includes('param') || v.includes('vital')) &&
-          (v.includes('colabor') || v.includes('equipo') || v.includes('veterin'))
-        );
-      },
-      tutor: 'Pensá en observación continua, registro y comunicación con el veterinario.',
-      explanation: 'El asistente puede vigilar signos, registrar cambios y aportar información valiosa al diagnóstico.'
-    }
-  ],
-
-  // ===================== ESCENARIOS =====================
-  escenarios: [
-    {
-      type: 'text',
-      badge: 'Emergencia',
-      title: 'Paciente en mal estado general',
-      instruction: 'Llega un perro muy decaído, con mucosas pálidas y respiración rápida. Describe qué pasos semiológicos priorizarías en los primeros minutos.',
-      validation: (raw) => {
-        const v = normalizar(raw);
-        return (
-          (v.includes('signo') || v.includes('vital') || v.includes('frecuencia')) &&
-          (v.includes('mucosa') || v.includes('color')) &&
-          (v.includes('prior') || v.includes('primero') || v.includes('evalu'))
-        );
-      },
-      tutor: 'Mencioná signos vitales, mucosas, tiempo de relleno capilar y estado de conciencia.',
-      explanation: 'Situaciones críticas requieren centrar la exploración en signos vitales y perfusión.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Cojea',
-      title: 'Cojera aguda',
-      instruction: 'Un gato presenta cojera en una pata posterior. Marca en verde las acciones semiológicas adecuadas.',
-      items: [
-        { text: 'Observar la marcha y la postura antes de tocar', color: 'green' },
-        { text: 'Palpar suavemente la extremidad, empezando lejos de la zona más dolorosa', color: 'green' },
-        { text: 'Forzar movimientos bruscos para “ver qué pasa”', color: 'red' },
-        { text: 'Comparar con la extremidad sana', color: 'green' }
-      ],
-      tutor: 'Siempre mirá primero, luego palpá de forma progresiva.',
-      explanation: 'La exploración de una extremidad dolorosa debe ser cuidadosa y comparativa.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Digestivo',
-      title: 'Vómitos y diarrea',
-      instruction: 'Un perro presenta vómitos y diarrea desde hace 24 horas. Selecciona datos importantes que deberías recoger.',
-      items: [
-        { text: 'Inicio y frecuencia de vómitos y diarrea', correct: true },
-        { text: 'Aspecto de las heces y del vómito', correct: true },
-        { text: 'Cambios en apetito y consumo de agua', correct: true },
-        { text: 'Exposición a tóxicos, alimentos nuevos o basura', correct: true }
-      ],
-      tutor: 'La historia del contenido y la evolución orienta mucho el diagnóstico diferencial.',
-      explanation: 'Los problemas digestivos requieren detallar ritmo, características y factores desencadenantes.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Respiratorio',
-      title: 'Dificultad respiratoria',
-      instruction: 'Un perro llega con respiración esforzada. Marca en verde las acciones más correctas.',
-      items: [
-        { text: 'Observar si respira con boca abierta o con ruido', color: 'green' },
-        { text: 'Contar la frecuencia respiratoria en reposo relativo', color: 'green' },
-        { text: 'Acostarlo de lado a la fuerza para examinarlo mejor', color: 'red' },
-        { text: 'Valorar color de las mucosas y postura (ortopnea, cuello extendido)', color: 'green' }
-      ],
-      tutor: 'En disnea, evitá posiciones que empeoren el cuadro.',
-      explanation: 'La semiología respiratoria se apoya en la observación del patrón y signos de hipoxemia.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Piel',
-      title: 'Lesiones cutáneas',
-      instruction: 'Selecciona datos que deberías registrar al describir una lesión en la piel.',
-      items: [
-        { text: 'Localización anatómica exacta', correct: true },
-        { text: 'Tamaño, forma y número de lesiones', correct: true },
-        { text: 'Color, bordes y contenido (seco, húmedo, purulento)', correct: true },
-        { text: 'Prurito (picor) o dolor asociado', correct: true }
-      ],
-      tutor: 'Una buena descripción cutánea es la mitad del camino al diagnóstico dermatológico.',
-      explanation: 'Las lesiones cutáneas se clasifican por morfología, distribución y síntomas asociados.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Neurológico',
-      title: 'Alteración neurológica',
-      instruction: 'Un perro presenta inclinación de la cabeza y marcha inestable. Marca en verde las acciones semiológicas adecuadas.',
-      items: [
-        { text: 'Evaluar reflejos posturales y de equilibrio', color: 'green' },
-        { text: 'Observar movimientos oculares (nistagmo)', color: 'green' },
-        { text: 'Ignorar estos signos porque “ya se le pasará”', color: 'red' },
-        { text: 'Registrar si los signos son constantes o intermitentes', color: 'green' }
-      ],
-      tutor: 'Los signos neurológicos requieren un examen ordenado por pares craneales y reflejos.',
-      explanation: 'La semiología neurológica se basa en la observación de postura, marcha y reflejos.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Dolor abdominal',
-      title: 'Abdomen agudo',
-      instruction: 'Un perro muestra abdomen tenso y doloroso a la palpación. Selecciona señales que aumentan la sospecha de urgencia.',
-      items: [
-        { text: 'Vómitos repetidos', correct: true },
-        { text: 'Distensión abdominal marcada', correct: true },
-        { text: 'Mucosas pálidas o tiempo de relleno capilar prolongado', correct: true },
-        { text: 'Negarse a moverse o adoptar posturas de “rezador”', correct: true }
-      ],
-      tutor: 'Dolor abdominal + signos sistémicos pueden indicar cuadro grave.',
-      explanation: 'El abdomen agudo combina dolor con alteraciones circulatorias y de conducta.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Hidratación',
-      title: 'Deshidratación moderada',
-      instruction: 'Un cachorro con diarrea presenta pliegue cutáneo que vuelve lentamente y mucosas secas. Marca en verde las interpretaciones correctas.',
-      items: [
-        { text: 'Hay signos clínicos compatibles con deshidratación', color: 'green' },
-        { text: 'Es innecesario registrar peso ni signos vitales', color: 'red' },
-        { text: 'Debe valorarse la reposición de líquidos según el grado de pérdida', color: 'green' },
-        { text: 'La observación del tutor sobre la ingesta de agua también es relevante', color: 'green' }
-      ],
-      tutor: 'Combiná signos físicos con la historia para estimar el grado de deshidratación.',
-      explanation: 'La semiología del estado hídrico se basa en piel, mucosas, signos vitales y anamnesis.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Trauma',
-      title: 'Trauma reciente',
-      instruction: 'Tras un atropello, ¿qué aspectos semiológicos deberías valorar de inmediato?',
-      items: [
-        { text: 'Respiración y ruidos respiratorios', correct: true },
-        { text: 'Color de mucosas y pulso', correct: true },
-        { text: 'Dolor y deformidades en extremidades', correct: true },
-        { text: 'Presencia de hemorragias externas visibles', correct: true }
-      ],
-      tutor: 'Primero asegurá vida (ABC) y luego explorá lesiones específicas.',
-      explanation: 'En trauma, la exploración se prioriza según riesgo vital y lesiones evidentes.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Crónico',
-      title: 'Enfermedad crónica',
-      instruction: 'Un animal geronte presenta pérdida de peso progresiva y letargia. Marca en verde acciones semiológicas correctas.',
-      items: [
-        { text: 'Comparar el peso actual con registros previos', color: 'green' },
-        { text: 'Evaluar condición corporal y masa muscular', color: 'green' },
-        { text: 'Limitarse a observar sin registrar datos objetivos', color: 'red' },
-        { text: 'Indagar sobre cambios de apetito, bebida y eliminación', color: 'green' }
-      ],
-      tutor: 'Los cuadros crónicos se entienden mejor con datos comparativos en el tiempo.',
-      explanation: 'Enfermedades crónicas requieren valoración evolutiva de peso, conducta y hábitos.'
-    }
-  ],
-
-  // ===================== PRÁCTICA =====================
-  practica: [
-    {
-      type: 'checklist',
-      badge: 'Rutina',
-      title: 'Rutina de examen general',
-      instruction: 'Selecciona un orden razonable para un examen general completo.',
-      items: [
-        { text: 'Evaluar estado general y signos vitales', correct: true },
-        { text: 'Realizar anamnesis detallada', correct: true },
-        { text: 'Explorar por sistemas (piel, respiratorio, cardiovascular, digestivo, etc.)', correct: true },
-        { text: 'Registrar todo en la historia clínica', correct: true }
-      ],
-      tutor: 'Convertí esta secuencia en tu checklist habitual de trabajo.',
-      explanation: 'Una rutina fija permite no omitir pasos importantes en semiología.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Registro',
-      title: 'Buenas prácticas de registro',
-      instruction: 'Marca en verde las acciones adecuadas al escribir la historia clínica.',
-      items: [
-        { text: 'Usar fecha y hora en cada entrada', color: 'green' },
-        { text: 'Escribir con letra legible o en formato digital claro', color: 'green' },
-        { text: 'Abreviar en exceso sin aclarar significados', color: 'red' },
-        { text: 'Distinguir lo observado de lo referido por el tutor', color: 'green' }
-      ],
-      tutor: 'Recordá que otros profesionales deben poder leer y entender tus registros.',
-      explanation: 'La calidad de la documentación afecta la seguridad y continuidad del cuidado.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Signos vitales',
-      title: 'Planilla de signos vitales',
-      instruction: 'Selecciona datos que incluirías en una planilla de control seriado.',
-      items: [
-        { text: 'Frecuencia cardíaca y respiratoria', correct: true },
-        { text: 'Temperatura y color de mucosas', correct: true },
-        { text: 'Tiempo de relleno capilar', correct: true },
-        { text: 'Nivel de dolor estimado con una escala', correct: true }
-      ],
-      tutor: 'El seguimiento seriado es clave en pacientes hospitalizados.',
-      explanation: 'Las planillas permiten ver tendencias en los signos a lo largo del tiempo.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Comunicación',
-      title: 'Comunicar hallazgos al veterinario',
-      instruction: 'Marca en verde formas adecuadas de comunicar lo que observaste.',
-      items: [
-        { text: 'Describir signos con términos claros y ordenados por sistemas', color: 'green' },
-        { text: 'Usar expresiones vagas como “me parece raro” sin detallar', color: 'red' },
-        { text: 'Mencionar horarios en que se observaron cambios importantes', color: 'green' },
-        { text: 'Ocultar hallazgos por miedo a haberse equivocado', color: 'red' }
-      ],
-      tutor: 'Tu rol es aportar información, no tener siempre la explicación completa.',
-      explanation: 'Una comunicación precisa mejora la toma de decisiones del equipo.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Observación',
-      title: 'Entrenando la mirada clínica',
-      instruction: 'Selecciona hábitos que mejoran tu capacidad de observación.',
-      items: [
-        { text: 'Observar al animal antes de manipularlo', correct: true },
-        { text: 'Comparar siempre con el lado o miembro sano', correct: true },
-        { text: 'Anotar pequeños cambios aunque parezcan mínimos', correct: true },
-        { text: 'Suponer que ya lo viste todo con una mirada rápida', correct: false }
-      ],
-      tutor: 'La semiología se perfecciona con práctica y atención a los detalles.',
-      explanation: 'La observación cuidadosa es la base de la detección temprana de cambios clínicos.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Manejo',
-      title: 'Manejo durante el examen',
-      instruction: 'Marca en verde conductas adecuadas al manipular al paciente.',
-      items: [
-        { text: 'Sujetar al animal con firmeza pero sin brusquedad', color: 'green' },
-        { text: 'Ignorar signos de miedo o agresividad', color: 'red' },
-        { text: 'Pedir ayuda para contener animales grandes o nerviosos', color: 'green' },
-        { text: 'Realizar maniobras dolorosas sin avisar al veterinario', color: 'red' }
-      ],
-      tutor: 'La seguridad del animal y del equipo es parte del examen semiológico.',
-      explanation: 'Un buen manejo reduce estrés, riesgo de accidentes y sesgos en la exploración.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Check final',
-      title: 'Checklist antes de finalizar el examen',
-      instruction: 'Selecciona puntos que conviene revisar antes de dar por terminado el examen.',
-      items: [
-        { text: '¿Se evaluaron todos los sistemas principales?', correct: true },
-        { text: '¿Se midieron y anotaron los signos vitales?', correct: true },
-        { text: '¿Se preguntaron antecedentes relevantes que faltaban?', correct: true },
-        { text: '¿Se aclararon dudas del tutor del animal?', correct: true }
-      ],
-      tutor: 'Un minuto de revisión final evita omisiones importantes.',
-      explanation: 'El cierre del examen incluye verificar que nada importante quede sin evaluar ni registrar.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Seguimiento',
-      title: 'Control en internación',
-      instruction: 'Marca en verde prácticas adecuadas para el seguimiento de un paciente internado.',
-      items: [
-        { text: 'Registrar cambios en apetito, bebida y eliminación', color: 'green' },
-        { text: 'Anotar episodios de vómito, diarrea, convulsiones o dolor', color: 'green' },
-        { text: 'Confiar en la memoria sin escribir los eventos', color: 'red' },
-        { text: 'Comunicar rápidamente cambios bruscos al veterinario', color: 'green' }
-      ],
-      tutor: 'El asistente es los “ojos” del equipo durante muchas horas al día.',
-      explanation: 'El seguimiento semiológico continuo es clave para detectar empeoramientos o mejorías.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Aprendizaje',
-      title: 'Mejorar con la experiencia',
-      instruction: 'Selecciona estrategias para seguir desarrollando habilidades en semiología.',
-      items: [
-        { text: 'Revisar casos con el veterinario y comparar impresiones', correct: true },
-        { text: 'Estudiar ejemplos de historias clínicas bien hechas', correct: true },
-        { text: 'Practicar la descripción detallada de hallazgos en cada paciente', correct: true },
-        { text: 'Desentenderse de la semiología y centrarse solo en tareas mecánicas', correct: false }
-      ],
-      tutor: 'Cada paciente es una oportunidad de entrenar tu mirada clínica.',
-      explanation: 'La competencia semiológica se construye con estudio, práctica y reflexión sobre casos.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Cierre',
-      title: 'Sentido del módulo',
-      instruction: 'Marca en verde ideas que resumen el objetivo de aprender semiología.',
-      items: [
-        { text: 'Proporcionar un lenguaje común para describir hallazgos', color: 'green' },
-        { text: 'Mejorar la detección temprana de problemas', color: 'green' },
-        { text: 'Aislar la semiología de la práctica clínica real', color: 'red' },
-        { text: 'Favorecer el trabajo en equipo y la comunicación', color: 'green' }
-      ],
-      tutor: 'Usá lo aprendido en cada encuentro con un paciente.',
-      explanation: 'El módulo busca que los asistentes describan con precisión lo que ven y lo integren al trabajo clínico diario.'
-    }
-  ]
-};
+        // ===== ACTIVIDADES =====
+        const modules = {
+            sintesis: [
+                {
+                    type: 'text',
+                    badge: 'fundamentos de patología',
+                    title: 'definición de semiología',
+                    instruction: 'explica el concepto de semiología veterinaria considerando su origen etimológico y objetivo principal.',
+                    tutor: 'reflexiona sobre la conjunción de las palabras griegas que definen el conocimiento de los signos.',
+                    explanation: 'la semiología es la rama dedicada al estudio y conocimiento de los síntomas y signos de las enfermedades.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['rama', 'estudio', 'sintomas', 'signos'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: 'metodología clínica',
+                    title: 'concepto de semiotecnia',
+                    instruction: 'describe en qué consiste la semiotecnia y su relación con el examen del paciente animal.',
+                    tutor: 'enfócate en el aprendizaje de las herramientas aplicadas directamente sobre el cuerpo del animal enfermo.',
+                    explanation: 'es el estudio de los métodos físicos que se utilizan para examinar al animal enfermo de forma sistemática.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['estudio', 'metodos', 'fisicos'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'exploración física',
+                    title: 'métodos físicos de exploración',
+                    instruction: 'identifica los seis métodos fundamentales que utiliza el clínico durante el examen objetivo del paciente.',
+                    items: [
+                        { text: 'Inspección', correct: true },
+                        { text: 'Palpación', correct: true },
+                        { text: 'Percusión', correct: true },
+                        { text: 'Auscultación', correct: true },
+                        { text: 'Olfación', correct: true },
+                        { text: 'Mensuración', correct: true },
+                        { text: 'Telepatía', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca las técnicas sensoriales y métricas que permiten recoger información diagnóstica valiosa.',
+                    explanation: 'los métodos físicos como inspección, percusión y mensuración permiten evidenciar cambios cualitativos y cuantitativos en el diagnóstico.'
+                },
+                {
+                    type: 'text',
+                    badge: 'semiología de signos',
+                    title: 'definición de manifestaciones objetivas',
+                    instruction: 'puntualiza qué define a un signo clínico en comparación con otras sensaciones subjetivas percibidas por el animal.',
+                    tutor: 'piensa en aquellos indicios que el médico puede percibir directamente a través de sus sentidos.',
+                    explanation: 'los signos son las manifestaciones objetivas o físicas de la enfermedad que percibe el animal y el clínico.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['manifestaciones', 'fisicas', 'objetivas'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'niveles diagnósticos',
+                    title: 'precisión en la identificación de la enfermedad',
+                    instruction: 'Completar la frase:<br><br>el diagnóstico ______ se limita al signo, mientras que el ______ determina el agente causal y el ______ es la forma más elevada.',
+                    blanks: ['sintomático', 'etiológico', 'completo'],
+                    tutor: 'diferencia entre analizar solo una cojera y encontrar la bacteria específica que produce la infección.',
+                    explanation: 'la precisión varía desde el diagnóstico sintomático hasta el etiológico, culminando en el diagnóstico completo del proceso.'
+                },
+                {
+                    type: 'text',
+                    badge: 'registro médico',
+                    title: 'la historia clínica',
+                    instruction: 'fundamenta la importancia de confeccionar una historia clínica detallada para el proceso de diagnóstico diferencial.',
+                    tutor: 'considera este documento como el pilar necesario antes de proceder a cualquier examen complementario o consulta.',
+                    explanation: 'la historia clínica es la base para realizar un diagnóstico diferencial y decidir los pasos posteriores del tratamiento.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['base', 'diagnostico', 'diferencial'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'identificación del paciente',
+                    title: 'componentes de la reseña',
+                    instruction: 'selecciona los datos que deben registrarse obligatoriamente en la ficha de identificación o reseña del animal.',
+                    items: [
+                        { text: 'Especie', correct: true },
+                        { text: 'Sexo', correct: true },
+                        { text: 'Raza', correct: true },
+                        { text: 'Edad', correct: true },
+                        { text: 'Utilización del animal', correct: true },
+                        { text: 'Color del pelaje de los padres', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca la información de categorización que orienta sobre patologías frecuentes y tolerancia a terapias.',
+                    explanation: 'registrar datos como especie, sexo y raza permite orientar al clínico hacia un diagnóstico correcto.'
+                },
+                {
+                    type: 'text',
+                    badge: 'sensaciones subjetivas',
+                    title: 'definición de síntomas',
+                    instruction: 'define qué son los síntomas en medicina veterinaria y cómo se infieren a diferencia de la medicina humana.',
+                    tutor: 'recuerda que el paciente no puede hablar, por lo que el clínico debe observar cambios conductuales.',
+                    explanation: 'los síntomas son molestias o sensaciones subjetivas que siente el animal y se infieren por cambios conductuales.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['molestias', 'subjetivas', 'animal'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'técnica manual',
+                    title: 'clasificación de la palpación',
+                    instruction: 'Marca afirmaciones correctas sobre las maniobras de tacto clínico.',
+                    items: [
+                        { text: 'La palpación directa se realiza exclusivamente con instrumentos.', color: 'red' },
+                        { text: 'La palpación monomanual consiste en utilizar una sola mano.', color: 'green' },
+                        { text: 'La palpación interna se realiza a través de cavidades como la rectal.', color: 'green' },
+                        { text: 'La amplexión permite verificar la igualdad de movimientos respiratorios.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'distingue entre el uso de las manos desnudas y el empleo de sondas o espéculos.',
+                    explanation: 'se clasifica en monomanual, interna o bimanual permitiendo apreciar caracteres del órgano mediante la palpación.'
+                },
+                {
+                    type: 'text',
+                    badge: 'interrogatorio clínico',
+                    title: 'clasificación de la anamnesis',
+                    instruction: 'explica las diferencias entre la anamnesis presente y la pretérita según la antigüedad de los datos recabados.',
+                    tutor: 'diferencia entre el motivo de consulta de hoy y los antecedentes sanitarios o cirugías previas.',
+                    explanation: 'la anamnesis trata sobre el proceso actual de consulta o sobre la historia sanitaria y planes previos.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['proceso', 'actual', 'historia'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            analisis: [
+                {
+                    type: 'text',
+                    badge: 'fallas en la exploración',
+                    title: 'ruidos exteriores en percusión',
+                    instruction: 'analiza cómo influye el entorno ambiental en la calidad de los sonidos obtenidos mediante la percusión.',
+                    tutor: 'considera las condiciones acústicas de la habitación y el estado de alerta del animal.',
+                    explanation: 'para una distinción exacta no debe haber ruidos exteriores ni resonancia en la habitación de percusión.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['ruidos', 'exteriores', 'resonancia'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: 'diagnóstico por imagen',
+                    title: 'densidades radiográficas',
+                    instruction: 'explica la escala de colores en una placa de rayos X relacionando la absorción de radiación con el tejido.',
+                    tutor: 'asocia el ennegrecimiento de la placa con los tejidos que los rayos atraviesan con facilidad.',
+                    explanation: 'los tejidos aparecen en negro si son radiotransparente o en blanco si son radioopacos según la absorción.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['negro', 'blanco', 'radiotransparente'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'seguridad en el manejo',
+                    title: 'riesgos durante la sujeción',
+                    instruction: 'identifica las reacciones defensivas comunes que un animal enfermo puede manifestar ante la manipulación clínica.',
+                    items: [
+                        { text: 'Morder', correct: true },
+                        { text: 'Arañar', correct: true },
+                        { text: 'Golpear con patas', correct: true },
+                        { text: 'Aplastar contra la pared', correct: true },
+                        { text: 'Vocalización melódica', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca los actos que comprometen la integridad física del operador o ayudantes.',
+                    explanation: 'el animal puede morder, arañar o golpear para evitar procedimientos clínicos que le resulten molestos.'
+                },
+                {
+                    type: 'text',
+                    badge: 'dilemas diagnósticos',
+                    title: 'limitaciones del síndrome',
+                    instruction: 'critica por qué un diagnóstico de síndrome puede resultar insuficiente para iniciar un tratamiento definitivo.',
+                    tutor: 'reflexiona sobre la multiplicidad de orígenes que puede tener un cuadro de fiebre o abdomen agudo.',
+                    explanation: 'un síndrome tiene diferentes causas y muchas veces impide identificar la enfermedad sin pruebas más precisas.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['causas', 'precisas', 'identificar'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'analítica clínica',
+                    title: 'interpretación de electrolitos',
+                    instruction: 'Completar la frase:<br><br>un sodio elevado suele deberse a falta de ingesta de ______, mientras que el ______ disminuido indica pérdida por el riñón o el ______.',
+                    blanks: ['agua', 'potasio', 'tracto digestivo'],
+                    tutor: 'considera el papel del sistema urinario y digestivo en el equilibrio de minerales sanguíneos.',
+                    explanation: 'el desequilibrio de potasio y la falta de agua pueden derivar en patologías del tracto digestivo.'
+                },
+                {
+                    type: 'text',
+                    badge: 'ética de contención',
+                    title: 'riesgos del uso del acial',
+                    instruction: 'evalúa los peligros que conlleva una aplicación incorrecta o un retiro descuidado del acial en equinos.',
+                    tutor: 'piensa en la reacción del caballo si el labio superior queda libre de forma imprevista.',
+                    explanation: 'el acial debe retirarse rápido para evitar que el caballo logre sacudir el mango de las manos del operador siendo doloroso.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['sacudir', 'manos', 'doloroso'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'interferencias en auscultación',
+                    title: 'ruidos parásitos',
+                    instruction: 'selecciona los factores que producen sonidos accidentales que dificultan el análisis de los procesos vitales.',
+                    items: [
+                        { text: 'Frote de pelos', correct: true },
+                        { text: 'Rigidez muscular', correct: true },
+                        { text: 'Ruidos rotatorios', correct: true },
+                        { text: 'Sonido de la moneda', correct: false },
+                        { text: 'Silencio absoluto', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'identifica los elementos que estorban la audición clara de los remolinos de gases o líquidos.',
+                    explanation: 'el frote de pelos y la rigidez muscular generan ruidos parásitos que dificultan la auscultación.'
+                },
+                {
+                    type: 'text',
+                    badge: 'limitaciones sensoriales',
+                    title: 'subjetividad en la olfación',
+                    instruction: 'juzga por qué la olfación no se considera un método de exploración exacto en la clínica veterinaria.',
+                    tutor: 'considera el factor personal y la variación de la sensibilidad olfativa entre distintos médicos.',
+                    explanation: 'la olfación no es un método exacto porque depende totalmente de la subjetividad del clínico.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['subjetividad', 'clinico', 'exacto'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'selección de contención',
+                    title: 'criterios para elegir el método de sujeción',
+                    instruction: 'Marca afirmaciones sobre la elección de inmovilización.',
+                    items: [
+                        { text: 'El método debe reducir al mínimo el peligro para quien lo maneja.', color: 'green' },
+                        { text: 'Es válido provocar dolor innecesario si agiliza la técnica.', color: 'red' },
+                        { text: 'Se debe reducir al mínimo el peligro que corre el animal.', color: 'green' },
+                        { text: 'Un método es correcto solo si permite realizar la técnica satisfactoriamente.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'evalúa el equilibrio entre la seguridad del personal, el bienestar animal y la eficacia del procedimiento.',
+                    explanation: 'un método correcto no debe causar miedo ni peligro al animal permitiendo realizar la técnica sin peligro.'
+                },
+                {
+                    type: 'text',
+                    badge: 'interpretación laboratorial',
+                    title: 'variaciones de los valores normales',
+                    instruction: 'analiza por qué no se pueden aplicar los mismos rangos de referencia para todos los pacientes que ingresan a consulta.',
+                    tutor: 'reflexiona sobre cómo cambia la bioquímica sanguínea de un cachorro frente a un animal geriátrico.',
+                    explanation: 'los valores normales varían según la raza, especie y edad del animal analizado.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['raza', 'especie', 'edad'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            escenarios: [
+                {
+                    type: 'text',
+                    badge: 'manejo de urgencia',
+                    title: 'contención de un felino hostil',
+                    instruction: 'relata el procedimiento manual para sujetar a un gato que se muestra agresivo sobre la mesa de exploración.',
+                    tutor: 'busca la técnica que utiliza la piel sobrante detrás de la cabeza y el control de los miembros posteriores.',
+                    explanation: 'se toma al gato por el pliegue de la nuca con una mano y se sujetan las patas traseras con la otra.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['pliegue', 'nuca', 'patas'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'clínica de equinos',
+                    title: 'utilización del potro de contención',
+                    instruction: 'Marca afirmaciones sobre el uso de esta estructura metálica.',
+                    items: [
+                        { text: 'Permite realizar exploraciones rectales de forma segura.', color: 'green' },
+                        { text: 'Es útil para la introducción de tubos nasogástricos.', color: 'green' },
+                        { text: 'Consta de cuatro postes y barras laterales con puerta.', color: 'green' },
+                        { text: 'Se utiliza exclusivamente para pesar al animal en reposo.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'visualiza el aparato destinado a restringir el movimiento de grandes animales para técnicas diagnósticas complejas.',
+                    explanation: 'el potro de metal se utiliza para inmovilizar a los caballos en procedimientos como la exploración rectal.'
+                },
+                {
+                    type: 'text',
+                    badge: 'analítica sanguínea',
+                    title: 'sospecha de anemia',
+                    instruction: 'describe los hallazgos en un hemograma que confirmarían un cuadro de anemia en un paciente canino.',
+                    tutor: 'busca el parámetro específico relacionado con el transporte de oxígeno en los glóbulos rojos.',
+                    explanation: 'un descenso de la hemoglobina indica anemia y requiere investigar varias etiologías según el contexto.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['descenso', 'hemoglobina', 'etiologias'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'comportamiento animal',
+                    title: 'señales de nerviosismo en caninos',
+                    instruction: 'un perro ingresa a consulta y muestra signos de inseguridad. Identifica las manifestaciones conductuales que alertan al clínico.',
+                    items: [
+                        { text: 'Mueca en los belfos', correct: true },
+                        { text: 'Agazapamiento en esquinas', correct: true },
+                        { text: 'Evitar mirada directa', correct: true },
+                        { text: 'Movimiento de cola relajado', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'observa los cambios en la expresión facial y la postura corporal que sugieren un posible ataque por miedo.',
+                    explanation: 'el perro nervioso retrae los belfos y suele agazaparse evitando mirar directamente al clínico.'
+                },
+                {
+                    type: 'text',
+                    badge: 'manejo de ganado',
+                    title: 'colocación del narigón',
+                    instruction: 'describe el procedimiento paso a paso para colocar un narigón mecánico en un bovino que se encuentra en la manga.',
+                    tutor: 'enfócate en la zona de presión y la medida de seguridad para evitar daño en el tejido nasal.',
+                    explanation: 'se sujetan los ollares con tenazas presionando el septo dejando espacio para no dañar el cartílago.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['septo', 'tenazas', 'cartilago'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'conducta de bólidos',
+                    title: 'aproximación al ganado',
+                    instruction: 'Marca afirmaciones correctas sobre el comportamiento de vacas y toros.',
+                    items: [
+                        { text: 'Las vacas de ordeño son generalmente más dóciles.', color: 'green' },
+                        { text: 'Los toros son extremadamente peligrosos y requieren cautela.', color: 'green' },
+                        { text: 'El clínico debe avisar sus movimientos con lentitud y firmeza.', color: 'green' },
+                        { text: 'Los bovinos nunca lanzan coces con las extremidades posteriores.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'considera el nivel de manipulación previa que ha tenido el animal para juzgar su temperamento.',
+                    explanation: 'las vacas son más dóciles pero los toros son peligrosos y requieren técnicas de inmovilización lentas.'
+                },
+                {
+                    type: 'text',
+                    badge: 'imagenología aplicada',
+                    title: 'utilidades de la ecografía abdominal',
+                    instruction: 'relata qué tipo de alteraciones internas se pueden diagnosticar mediante ultrasonido en un caso de abdomen agudo.',
+                    tutor: 'visualiza la capacidad de las ondas acústicas para atravesar tejidos y detectar colecciones líquidas o masas.',
+                    explanation: 'permite observar la inflamación de órganos y detectar cálculos dentro de la vejiga urinaria.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['organos', 'inflamacion', 'calculos'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'geriatría veterinaria',
+                    title: 'estudios complementarios de rutina',
+                    instruction: 'selecciona los análisis recomendado para el control de salud en animales de edad avanzada.',
+                    items: [
+                        { text: 'Análisis de sangre', correct: true },
+                        { text: 'Urinálisis', correct: true },
+                        { text: 'Ecografía', correct: true },
+                        { text: 'Test de inteligencia animal', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca las herramientas que permiten prevenir el avance de enfermedades propias de la vejez.',
+                    explanation: 'los análisis de sangre y orinálisis son herramientas para el control de salud en el paciente geriátrico.'
+                },
+                {
+                    type: 'text',
+                    badge: 'manejo de pequeños rumiantes',
+                    title: 'sujeción de ovejas',
+                    instruction: 'relata la forma correcta de tomar a una oveja cuando se encuentra en grupo para evitar su progresión.',
+                    tutor: 'identifica los puntos de apoyo manual que permiten inmovilizar al animal sin dañarlo.',
+                    explanation: 'se coloca una mano debajo del mentón del pecho y la otra sobre el perineo.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['menton', 'pecho', 'perineo'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'seguridad en campo',
+                    title: 'condiciones para el derribo',
+                    instruction: 'Marca afirmaciones sobre la técnica de obligar al animal a echarse.',
+                    items: [
+                        { text: 'Se debe inspeccionar el piso para evitar piedras o cortes.', color: 'green' },
+                        { text: 'Conviene usar algo para amortiguar la caída del animal.', color: 'green' },
+                        { text: 'Es una técnica aplicable solo en animales de tamaño pequeño.', color: 'red' },
+                        { text: 'El derribo requiere inmovilizar casi absolutamente al animal.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'prioriza la seguridad física del paciente y la adecuación del terreno antes de aplicar presión con cuerdas.',
+                    explanation: 'el derribo exige un suelo sin piedras para evitar cortes amortiguando siempre la caída.'
+                }
+            ],
+            practica: [
+                {
+                    type: 'checklist',
+                    badge: 'técnica de campo',
+                    title: 'pasos del derribo bovino',
+                    instruction: 'ordena la secuencia metodológica para tumbar a una vaca mediante el uso de cuerdas.',
+                    items: [
+                        { text: 'Poner la cabezada y amarrar a un poste', correct: true },
+                        { text: 'Atar cuerda al cuello con nudo no corredizo', correct: true },
+                        { text: 'Pasar la cuerda por detrás de patas delanteras', correct: true },
+                        { text: 'Pasar la cuerda por delante de la ubre', correct: true },
+                        { text: 'Tirar del cabo en dirección caudal', correct: true }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'sigue el recorrido de la soga desde el punto de anclaje inicial hasta la aplicación de presión muscular.',
+                    explanation: 'el procedimiento incluye amarrar el cuello y pasar la cuerda por las patas antes de tirar.'
+                },
+                {
+                    type: 'text',
+                    badge: 'taller de palpación',
+                    title: 'técnica por deslizamiento',
+                    instruction: 'explica el procedimiento para realizar una palpación por deslizamiento y cita un ejemplo de su aplicación.',
+                    tutor: 'visualiza el movimiento de las capas de tejido una sobre otra para detectar ganglios.',
+                    explanation: 'la técnica determina planos superficiales sobre profundos para palpar ganglios como el prefemoral.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['planos', 'superficiales', 'profundos'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'técnica radiológica',
+                    title: 'obtención de la imagen bidimensional',
+                    instruction: 'Completar la frase:<br><br>para una valoración completa son necesarias al menos dos ______ perpendiculares, como la ______ y la ______.',
+                    blanks: ['proyecciones', 'lateral', 'ventro-dorsal'],
+                    tutor: 'recuerda que una sola vista no permite dimensionar correctamente los órganos del tórax.',
+                    explanation: 'se requieren proyecciones perpendiculares lateral y ventro-dorsal para una valoración completa.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'preparación diagnóstica',
+                    title: 'protocolo para ecografía abdominal',
+                    instruction: 'Marca acciones obligatorias para realizar el estudio de ultrasonido.',
+                    items: [
+                        { text: 'Asegurar un ayuno mínimo de ocho horas.', color: 'green' },
+                        { text: 'Realizar el estudio con la vejiga totalmente vacía.', color: 'red' },
+                        { text: 'Rasurar el abdomen del paciente.', color: 'green' },
+                        { text: 'Aplicar gel para mejorar la transmisión de los ecos.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca las condiciones que optimizan el contacto de la sonda y la visualización de los órganos internos.',
+                    explanation: 'requiere ayuno, rasurar la zona y aplicar gel para obtener imágenes nítidas.'
+                },
+                {
+                    type: 'text',
+                    badge: 'taller de percusión',
+                    title: 'maniobra dígitodigital',
+                    instruction: 'describe el procedimiento técnico para realizar una percusión manual de tipo mediata.',
+                    tutor: 'identifica qué mano actúa como lámina intermedia y cuáles dedos ejecutan el golpe.',
+                    explanation: 'un dedo actúa como plexímetro mientras el índice y anular actúan como elemento percutor.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['dedo', 'pleximetro', 'percutor'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'inspección clínica',
+                    title: 'instrumental para inspección indirecta',
+                    instruction: 'identifica los elementos accesorios que permiten realizar una exploración interna o a distancia.',
+                    items: [
+                        { text: 'Lupa', correct: true },
+                        { text: 'Espéculo', correct: true },
+                        { text: 'Endoscopio', correct: true },
+                        { text: 'Martillo de metal', correct: false },
+                        { text: 'Estetoscopio rígido', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca los lentes o aparatos que facilitan la visión dentro de cavidades u órganos.',
+                    explanation: 'el uso de un lente como la lupa o un endoscopio permite realizar una inspección indirecta.'
+                },
+                {
+                    type: 'text',
+                    badge: 'manejo de equinos',
+                    title: 'elevación de extremidades',
+                    instruction: 'describe el procedimiento para levantar la mano de un caballo para explorar el casco de forma segura.',
+                    tutor: 'observa la posición del auxiliar respecto al cuerpo del animal para evitar golpes.',
+                    explanation: 'se debe tomar la mano del equino dejándola floja para no darle punto de apoyo.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['mano', 'floja', 'apoyo'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'práctica de auscultación',
+                    title: 'uso del fonendoscopio',
+                    instruction: 'Marca las reglas para una auscultación efectiva.',
+                    items: [
+                        { text: 'Debe haber un completo silencio exterior.', color: 'green' },
+                        { text: 'El aparato debe apoyar con fuerte presión sobre la pared.', color: 'red' },
+                        { text: 'Hay que evitar la rigidez muscular en la zona explorada.', color: 'green' },
+                        { text: 'Se debe analizar cada ruido por separado.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'visualiza el contacto hermético del instrumento y la eliminación de ruidos que estorben.',
+                    explanation: 'requiere silencio, evitar la rigidez y analizar cada ruido vital por separado.'
+                },
+                {
+                    type: 'text',
+                    badge: 'contención de bovinos',
+                    title: 'técnica de presión sobre el rabo',
+                    instruction: 'explica el procedimiento manual para tranquilizar a una vaca durante una cirugía menor sin usar cuerdas.',
+                    tutor: 'considera el punto de agarre y la dirección de la fuerza ejercida para evitar fracturas.',
+                    explanation: 'se levanta el rabo agarrando por debajo de la base y tirando hacia arriba.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['rabo', 'base', 'arriba'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'analítica básica',
+                    title: 'componentes de la bioquímica sanguínea',
+                    instruction: 'identifica los parámetros que se evalúan rutinariamente para conocer el estado de los órganos internos.',
+                    items: [
+                        { text: 'Glucemia', correct: true },
+                        { text: 'Función hepática (ALT/AST)', correct: true },
+                        { text: 'Función renal (Urea/Creatinina)', correct: true },
+                        { text: 'Conteo de glóbulos blancos', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca los indicadores específicos que traducen lesión celular en el hígado o mala depuración del riñón.',
+                    explanation: 'la bioquímica básica mide la función hepática y renal integrando una analítica completa.'
+                }
+            ]
+        };
 
         let currentModule = '';
         let currentIndex = 0;
@@ -1238,10 +1196,27 @@ const modules = {
             } else if (data.type === 'blanks') {
                 const inputs = document.querySelectorAll('.fill-input');
                 let hits = 0;
+                let usedAnswers = [];
                 inputs.forEach(inp => {
-                    const v = normalizar(inp.value);
-                    const ans = normalizar(inp.dataset.ans);
-                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                    const v = normalizar(inp.value.trim());
+                    if (v.length > 0) {
+                        if (data.anyOrder) {
+                            const matchedIdx = data.blanks.findIndex((ans, idx) => {
+                                if (usedAnswers.includes(idx)) return false;
+                                const normAns = normalizar(ans.trim());
+                                return (normAns === v || (v.length > 1 && normAns.startsWith(v.slice(0, Math.max(2, Math.min(v.length, normAns.length))))));
+                            });
+                            if (matchedIdx !== -1) {
+                                hits++;
+                                usedAnswers.push(matchedIdx);
+                            }
+                        } else {
+                            const ans = normalizar(inp.dataset.ans.trim());
+                            if (ans === v || (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length)))))) {
+                                hits++;
+                            }
+                        }
+                    }
                 });
                 isCorrect = (hits === data.blanks.length);
             } else if (data.type === 'traffic') {
@@ -1294,32 +1269,5 @@ const modules = {
             }
         }
     </script>
-<script>
-/* 🐾 HUELLAS SOLO EN PANTALLA INICIAL */
-let lastHuella = 0;
-
-document.addEventListener("mousemove", (e) => {
-    // SOLO cuando está visible la pantalla de selección
-    const inicio = document.getElementById("selectionScreen");
-    if (!inicio || inicio.style.display === "none") return;
-
-    const now = Date.now();
-    if (now - lastHuella < 140) return; // velocidad suave
-    lastHuella = now;
-
-    const huella = document.createElement("span");
-    huella.className = "huella";
-    huella.textContent = "🐾";
-
-    huella.style.left = (e.clientX + 4) + "px";
-    huella.style.top = (e.clientY + 4) + "px";
-
-    document.body.appendChild(huella);
-
-    setTimeout(() => {
-        huella.remove();
-    }, 2800);
-});
-</script>
 </body>
 </html>
